@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background: radial-gradient(circle at 20% 10%, rgba(255, 77, 141, 0.18), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(120, 20, 70, 0.35), transparent 55%),
+    #120312;
+  color: #fff5f8;
+}
+
+.atmosphere {
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 700px at 15% -10%, rgba(255, 123, 168, 0.2), transparent 58%),
+    radial-gradient(900px 540px at 86% 4%, rgba(150, 35, 95, 0.23), transparent 64%),
+    radial-gradient(760px 460px at 50% 120%, rgba(255, 77, 141, 0.12), transparent 70%);
+}
+
+.starfield {
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(255, 230, 241, 0.75) 0 1px, transparent 1.3px),
+    radial-gradient(circle at 33% 64%, rgba(255, 223, 238, 0.5) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 38%, rgba(255, 230, 242, 0.66) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 84% 72%, rgba(255, 206, 229, 0.52) 0 1px, transparent 1.3px),
+    radial-gradient(circle at 52% 18%, rgba(255, 226, 239, 0.58) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 26% 86%, rgba(255, 229, 241, 0.44) 0 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, auto, auto, 3px 3px;
+}
+
+.vignette {
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+#root > * {
+  position: relative;
+  z-index: 2;
+}
