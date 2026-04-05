@@ -1,0 +1,406 @@
+.birthday-shell {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 1.5rem 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.birthday-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255, 124, 198, 0.16), transparent 28%),
+    radial-gradient(circle at 20% 20%, rgba(255, 52, 147, 0.18), transparent 24%),
+    linear-gradient(180deg, rgba(17, 5, 28, 0.9), rgba(9, 2, 17, 0.98));
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.birthday-sparkles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(255, 214, 243, 0.18) 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 18%, rgba(255, 134, 195, 0.18) 0 1px, transparent 1px),
+    radial-gradient(circle at 42% 78%, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px);
+  background-size: 3px 3px, 3px 3px, 4px 4px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.birthday-content {
+  position: relative;
+  width: min(1120px, 100%);
+  z-index: 2;
+}
+
+.birthday-flow {
+  display: grid;
+  gap: 2rem;
+}
+
+.birthday-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 3, 17, 0.72);
+  box-shadow: 0 24px 80px rgba(14, 1, 26, 0.38);
+  backdrop-filter: blur(24px);
+  padding: 2rem;
+  border-radius: 2rem;
+}
+
+.birthday-intro {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.birthday-intro-inner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.birthday-tagline,
+.birthday-section-label {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #ffb7d6;
+}
+
+.birthday-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 0.95;
+  color: #fff;
+}
+
+.birthday-name {
+  font-size: clamp(4rem, 12vw, 7rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.glow-text {
+  color: #ff8ab2;
+  text-shadow: 0 0 20px rgba(255, 141, 171, 0.5), 0 0 40px rgba(255, 94, 154, 0.35);
+}
+
+.birthday-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 92, 164, 0.95), rgba(255, 171, 222, 0.98));
+  color: #1a0415;
+  border: none;
+  border-radius: 999px;
+  padding: 0.95rem 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 18px 40px rgba(255, 111, 172, 0.22);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.birthday-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 48px rgba(255, 111, 172, 0.3);
+}
+
+.birthday-neon {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.neon-tag {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(4rem, 10vw, 8rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #ffe8fc;
+  text-shadow:
+    0 0 12px rgba(255, 157, 221, 0.4),
+    0 0 30px rgba(255, 85, 170, 0.35),
+    0 0 60px rgba(255, 44, 154, 0.22);
+  margin-bottom: 1.2rem;
+}
+
+.neon-subtitle {
+  max-width: 720px;
+  margin: 0 auto;
+  color: rgba(255, 217, 239, 0.95);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.birthday-game {
+  min-height: 420px;
+}
+
+.birthday-game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.game-stats {
+  display: grid;
+  gap: 0.5rem;
+  text-align: right;
+}
+
+.birthday-progress,
+.birthday-help,
+.birthday-success,
+.game-hint {
+  color: #f7d0e9;
+}
+
+.game-hint {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.game-arena {
+  position: relative;
+  min-height: 360px;
+  border-radius: 2rem;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 127, 190, 0.08), transparent 24%),
+    radial-gradient(circle at 80% 25%, rgba(255, 70, 163, 0.12), transparent 20%),
+    linear-gradient(180deg, rgba(15, 4, 24, 0.95), rgba(7, 2, 15, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.heart-field {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 10%, rgba(255, 190, 217, 0.16), transparent 18%),
+    radial-gradient(circle at 70% 18%, rgba(255, 107, 177, 0.12), transparent 16%);
+  pointer-events: none;
+}
+
+.heart-button {
+  position: absolute;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 86, 170, 0.2);
+  color: #fff;
+  font-size: 1.95rem;
+  cursor: pointer;
+  box-shadow: 0 20px 42px rgba(255, 74, 152, 0.22);
+  backdrop-filter: blur(4px);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  will-change: transform, opacity;
+}
+
+.heart-button:hover {
+  transform: scale(1.08);
+}
+
+.game-complete {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(13, 5, 18, 0.92);
+  padding: 2rem;
+  text-align: center;
+}
+
+.birthday-cake {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  justify-items: center;
+}
+
+.cake-frame {
+  position: relative;
+  width: min(420px, 100%);
+  height: 260px;
+  display: grid;
+  place-items: center;
+}
+
+.cake-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2rem;
+}
+
+.cake-layer-top {
+  width: 82%;
+  height: 90px;
+  top: 60px;
+  background: linear-gradient(180deg, #ff98ca 0%, #ff6aa4 100%);
+  box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.12);
+}
+
+.cake-layer-bottom {
+  width: 96%;
+  height: 120px;
+  top: 100px;
+  background: linear-gradient(180deg, #d12a82 0%, #9b0f52 100%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.2);
+}
+
+.cake-icing {
+  position: absolute;
+  width: 86%;
+  height: 34px;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 0%, rgba(255, 226, 245, 0.95), rgba(255, 255, 255, 0.08));
+  border-radius: 20px 20px 28px 28px;
+}
+
+.cake-candles {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  width: 90%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+}
+
+.cake-candle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.candle-stick {
+  width: 10px;
+  height: 60px;
+  background: linear-gradient(180deg, #ffe7f5 0%, #ffb5d7 100%);
+  border-radius: 999px;
+}
+
+.candle-flame {
+  position: absolute;
+  top: -18px;
+  width: 16px;
+  height: 24px;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 50% 30%, #fff6b5, #ff8ccc 55%, transparent 80%);
+  box-shadow: 0 0 24px rgba(255, 170, 198, 0.55);
+}
+
+.cake-candle.out .candle-flame {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.cake-candle.lit .candle-flame {
+  opacity: 1;
+}
+
+.birthday-letter {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.letter-shell {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1.75rem;
+  padding: 2rem;
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+}
+
+.letter-content {
+  color: #ffe8f7;
+  line-height: 1.9;
+  font-size: 1rem;
+  text-align: left;
+  max-width: 680px;
+  white-space: pre-wrap;
+}
+
+.birthday-final {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.final-copy {
+  width: min(760px, 100%);
+  padding: 2rem;
+}
+
+.birthday-finale-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  margin-bottom: 1rem;
+  color: #ffeaf4;
+}
+
+.birthday-finale-subtitle,
+.birthday-finale-close,
+.birthday-extra {
+  max-width: 720px;
+  margin: 0 auto;
+  color: rgba(255, 212, 236, 0.95);
+}
+
+.birthday-finale-subtitle {
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.birthday-finale-close {
+  font-size: 1.2rem;
+  margin-bottom: 1.75rem;
+}
+
+.birthday-extra {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .birthday-shell {
+    padding: 2rem 1rem 2rem;
+  }
+
+  .birthday-card {
+    padding: 1.75rem;
+  }
+
+  .cake-frame {
+    height: 200px;
+  }
+
+  .neon-tag {
+    font-size: 5.5rem;
+  }
+
+  .birthday-title {
+    font-size: 2.75rem;
+  }
+
+  .birthday-name {
+    font-size: 4.5rem;
+  }
+}
